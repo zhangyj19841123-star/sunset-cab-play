@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:,">
 <title>海风的士 · Sunset Cab</title>
-  <script type="module" crossorigin src="./assets/index-BqPVGgKa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B3UkTk_f.css">
+  <script type="module" crossorigin src="./assets/index-B3yEM0mm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dd8S_Th0.css">
 </head>
 <body>
 <main id="game" data-mode="ready">
@@ -38,7 +38,7 @@
   <div id="toast" hidden></div>
   <div id="bearing" hidden><div></div></div>
   <aside class="radar" aria-label="导航与车况">
-    <canvas id="minimap" width="112" height="112" role="img" aria-label="街区小地图"></canvas>
+    <canvas id="minimap" width="112" height="112" role="img" aria-label="街区地图，粉车和紫车是对手，金色人像表示载客，红蓝灯表示追击的警车"></canvas>
     <canvas id="vitals" width="65" height="24" role="img" aria-label="车况和通缉星级"></canvas>
   </aside>
   <div class="controls">
@@ -71,8 +71,8 @@
         <p>看地图找客，进圈自动接送。丢客可抢回。</p>
         <p class="touch">轻推慢行，推远加速，反向掉头，松手停。</p>
         <p class="keys">按住 WASD 或方向键行驶，松开即刹车。R 回到路面，Esc 暂停。</p>
-        <p>撞停粉车、紫车各赚 80，两辆全清就包场。</p>
-        <p><canvas id="paint-key" aria-hidden="true"></canvas>撞毁警车会招来增援，喷漆可消星。</p>
+        <p><canvas id="pink-key" aria-hidden="true"></canvas><canvas id="violet-key" aria-hidden="true"></canvas>撞停对手赚 80，金色小人表示载客。</p>
+        <p><canvas id="siren-key" aria-hidden="true"></canvas>撞毁警车会有增援，去<canvas id="paint-key" aria-hidden="true"></canvas>喷漆消星。</p>
         <p><canvas id="tower-key" aria-hidden="true"></canvas>五星时，引追击的飞机撞上高楼。</p>
       </div>
       <button class="key primary" id="resume">继续驾驶</button>
