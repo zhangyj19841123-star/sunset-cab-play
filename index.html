@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#11172c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>海风的士 · Sunset Cab</title>
+  <script type="module" crossorigin src="./assets/index-BhD-qvEV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Mn8cAv8p.css">
+</head>
+<body>
+<main id="game" data-mode="ready">
+  <canvas id="world" aria-label="出租车游戏场景"></canvas>
+  <div class="shade"></div>
+  <header>
+    <div class="stats">
+      <div class="plate timer">
+        <canvas data-art="clock"></canvas><canvas id="time"></canvas>
+        <div class="progress"><div id="bar"></div></div>
+      </div>
+      <div class="money"><canvas data-art="coin"></canvas><canvas id="fare"></canvas></div>
+    </div>
+    <div id="mission" class="plate">
+      <div class="avatar"><canvas id="face"></canvas></div>
+      <div class="order">
+        <div class="meta"><b id="phase"></b><span id="count"></span></div>
+        <div class="line"><strong id="place"></strong><span id="distance"></span></div>
+      </div>
+    </div>
+    <div class="options">
+      <button class="key" id="audio" aria-label="静音"><canvas data-art="audio"></canvas></button>
+      <button class="key" id="pause" aria-label="暂停游戏"><canvas data-art="pause"></canvas></button>
+    </div>
+  </header>
+  <div id="toast" hidden></div>
+  <div id="bearing" hidden><div></div></div>
+  <div class="stick" hidden><div></div></div>
+  <div class="controls">
+    <div class="steer">
+      <button class="key" data-input="left" aria-label="左转"><canvas data-art="left"></canvas></button>
+      <button class="key" data-input="right" aria-label="右转"><canvas data-art="left"></canvas></button>
+    </div>
+    <div class="pedals">
+      <button class="key" data-input="brake" aria-label="刹车和倒车"><canvas data-art="brake"></canvas><span>刹车</span></button>
+      <button class="key" data-input="gas" aria-label="油门"><canvas data-art="gas"></canvas><span>油门</span></button>
+    </div>
+  </div>
+  <div class="instruments">
+    <div class="hint plate"><i></i><span class="touch">按住油门出发</span><span class="keys">按住 <kbd>W</kbd> 或 <kbd>↑</kbd> 出发</span><i></i></div>
+    <div class="speed"><div><canvas id="speed"></canvas><b>KM/H</b></div><div id="rev"></div></div>
+  </div>
+  <section id="modal" hidden>
+    <div class="panel plate">
+      <div class="stripe"></div>
+      <div class="level">LEVEL 01　阳光海岸</div>
+      <h1 id="title"></h1>
+      <div id="detail"></div>
+      <div id="guide">
+        <p>90 秒送达 3 位乘客，驶入光圈自动接送。</p>
+        <p class="touch">按住油门，点按左右转向。也可以在街景上拖动，单指控制方向和车速。</p>
+        <p class="keys">WASD 或方向键驾驶，空格漂移。按 R 回到路面，按 Esc 暂停。</p>
+        <p>长按刹车倒车，同时踩下油门和刹车可漂移。</p>
+      </div>
+      <button class="key primary" id="resume">继续驾驶</button>
+      <div class="pair">
+        <button class="key" id="rescue">回到路面</button>
+        <button class="key" id="restart">重新开始</button>
+      </div>
+      <button class="key swap" id="switch">换到雪灯小镇</button>
+    </div>
+  </section>
+  <div id="loading"><b>海风的士</b><div class="stripe"></div><span>正在装载街区…</span></div>
+</main>
+</body>
+</html>
