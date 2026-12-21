@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:,">
 <title>海风的士 · Sunset Cab</title>
-  <script type="module" crossorigin src="./assets/index-BhtySl-m.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DyjVoALL.css">
+  <script type="module" crossorigin src="./assets/index-BDscnn71.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BfjQgWCg.css">
 </head>
 <body>
 <main id="game" data-mode="ready">
@@ -36,19 +36,15 @@
   </header>
   <div id="toast" hidden></div>
   <div id="bearing" hidden><div></div></div>
-  <aside class="radar plate" aria-label="导航与车况">
+  <aside class="radar" aria-label="导航与车况">
     <canvas id="minimap" width="112" height="112" role="img" aria-label="街区小地图"></canvas>
     <canvas id="vitals" width="65" height="24" role="img" aria-label="车况和通缉星级"></canvas>
   </aside>
-  <div class="controls" role="group" aria-label="行驶方向">
-    <button class="key" data-input="up" aria-label="向上行驶"><canvas data-art="left"></canvas></button>
-    <button class="key" data-input="left" aria-label="向左行驶"><canvas data-art="left"></canvas></button>
-    <i class="hub" aria-hidden="true"></i>
-    <button class="key" data-input="right" aria-label="向右行驶"><canvas data-art="left"></canvas></button>
-    <button class="key" data-input="down" aria-label="向下行驶"><canvas data-art="left"></canvas></button>
+  <div class="controls">
+    <canvas id="joystick" width="68" height="68" role="img" aria-label="驾驶摇杆，轻推慢行，推远加速，反向掉头，松手停车"></canvas>
   </div>
   <div class="instruments">
-    <div class="hint plate"><i></i><span class="touch">按住方向键出发</span><span class="keys">按住 <kbd>W</kbd> 或 <kbd>↑</kbd> 出发</span><i></i></div>
+    <div class="hint plate"><i></i><span class="touch">上推摇杆出发</span><span class="keys">按住 <kbd>W</kbd> 或 <kbd>↑</kbd> 出发</span><i></i></div>
     <div class="speed"><div><canvas id="speed"></canvas><b>KM/H</b></div><div id="rev"></div></div>
   </div>
   <section id="modal" hidden>
@@ -58,8 +54,8 @@
       <h1 id="title"></h1>
       <div id="detail"></div>
       <div id="guide">
-        <p>90 秒内送达 3 单，进光圈自动接送。</p>
-        <p class="touch">按住方向键行驶，滑动换向，松手刹车。</p>
+        <p>90 秒送 3 单。看地图找客人，进圈自动接送。</p>
+        <p class="touch">轻推慢行，推远加速，反向掉头，松手停。</p>
         <p class="keys">按住 WASD 或方向键行驶，松开即刹车。R 回到路面，Esc 暂停。</p>
         <p>撞停粉车抢回乘客，车况归零会丢客。</p>
         <p><canvas id="paint-key" aria-hidden="true"></canvas>碰撞招来警车，进喷漆点换色消星。</p>
