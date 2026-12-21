@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:,">
 <title>海风的士 · Sunset Cab</title>
-  <script type="module" crossorigin src="./assets/index-BDscnn71.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BfjQgWCg.css">
+  <script type="module" crossorigin src="./assets/index-BqPVGgKa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B3UkTk_f.css">
 </head>
 <body>
 <main id="game" data-mode="ready">
@@ -17,7 +17,7 @@
   <header>
     <div class="stats">
       <div class="plate timer">
-        <canvas data-art="clock"></canvas><canvas id="time"></canvas>
+        <canvas data-art="clock"></canvas><canvas id="time"></canvas><span id="infinite" hidden>巡游</span>
         <div class="progress"><div id="bar"></div></div>
       </div>
       <div class="money"><canvas data-art="coin"></canvas><canvas id="fare"></canvas></div>
@@ -27,6 +27,7 @@
       <div class="order">
         <div class="meta"><b id="phase"></b><span id="count"></span></div>
         <div class="line"><strong id="place"></strong><span id="distance"></span></div>
+        <div id="challenge" hidden></div>
       </div>
     </div>
     <div class="options">
@@ -44,7 +45,8 @@
     <canvas id="joystick" width="68" height="68" role="img" aria-label="驾驶摇杆，轻推慢行，推远加速，反向掉头，松手停车"></canvas>
   </div>
   <div class="instruments">
-    <div class="hint plate"><i></i><span class="touch">上推摇杆出发</span><span class="keys">按住 <kbd>W</kbd> 或 <kbd>↑</kbd> 出发</span><i></i></div>
+    <div class="hint plate"><i></i><span id="edition"></span><span class="touch">上推摇杆出发</span><span class="keys">按住 <kbd>W</kbd> 或 <kbd>↑</kbd> 出发</span><i></i></div>
+    <div id="turbo" hidden></div>
     <div class="speed"><div><canvas id="speed"></canvas><b>KM/H</b></div><div id="rev"></div></div>
   </div>
   <section id="modal" hidden>
@@ -52,13 +54,25 @@
       <div class="stripe"></div>
       <div class="level">LEVEL 01　阳光海岸</div>
       <h1 id="title"></h1>
+      <div id="modes" aria-label="切换模式并重新开局">
+        <button data-play="classic">标准</button>
+        <button data-play="arcade">街机挑战</button>
+        <button data-play="free">自由巡游</button>
+      </div>
+      <div id="results" hidden>
+        <div class="total">接客得分<canvas id="points" role="img"></canvas>分</div>
+        <div id="receipts"></div>
+        <div id="bonus" hidden></div>
+        <div class="record"><span id="best"></span><span><canvas data-art="coin"></canvas> <b id="wallet"></b></span></div>
+      </div>
       <div id="detail"></div>
       <div id="guide">
-        <p>90 秒送 3 单。看地图找客人，进圈自动接送。</p>
+        <p id="rules">90 秒送 3 单，越快送达，赚的分越多。</p>
+        <p>看地图找客，进圈自动接送。丢客可抢回。</p>
         <p class="touch">轻推慢行，推远加速，反向掉头，松手停。</p>
         <p class="keys">按住 WASD 或方向键行驶，松开即刹车。R 回到路面，Esc 暂停。</p>
-        <p>撞停粉车抢回乘客，车况归零会丢客。</p>
-        <p><canvas id="paint-key" aria-hidden="true"></canvas>碰撞招来警车，进喷漆点换色消星。</p>
+        <p>撞停粉车、紫车各赚 80，两辆全清就包场。</p>
+        <p><canvas id="paint-key" aria-hidden="true"></canvas>撞毁警车会招来增援，喷漆可消星。</p>
         <p><canvas id="tower-key" aria-hidden="true"></canvas>五星时，引追击的飞机撞上高楼。</p>
       </div>
       <button class="key primary" id="resume">继续驾驶</button>
