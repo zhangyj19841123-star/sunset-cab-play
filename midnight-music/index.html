@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#11172c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>燃尽的出租车</title>
+  <script type="module" crossorigin src="./assets/index-DbS5w3yb.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DQvqAE-D.css">
+</head>
+<body>
+<main id="game" data-mode="ready">
+  <canvas id="world" aria-label="出租车游戏场景"></canvas>
+  <div class="shade"></div>
+  <header>
+    <div class="stats">
+      <div class="plate timer">
+        <canvas data-art="clock"></canvas><canvas id="time"></canvas><span id="infinite" hidden>巡游</span>
+        <div class="progress"><div id="bar"></div></div>
+      </div>
+      <div class="money"><canvas data-art="coin"></canvas><canvas id="fare"></canvas></div>
+    </div>
+    <div id="mission" class="plate">
+      <div class="avatar"><canvas id="face"></canvas></div>
+      <div class="order">
+        <div class="meta"><b id="phase"></b><span id="count"></span></div>
+        <div class="line"><strong id="place"></strong><span id="distance"></span></div>
+        <div id="challenge" hidden></div>
+      </div>
+    </div>
+    <div class="options">
+      <button class="key" id="audio" aria-label="静音"><canvas data-art="audio"></canvas></button>
+      <button class="key" id="pause" aria-label="暂停游戏"><canvas data-art="pause"></canvas></button>
+    </div>
+  </header>
+  <div id="firePad" hidden>
+    <button id="primary" class="fireKey" aria-label="主武器"><canvas width="16" height="14"></canvas><b></b></button>
+    <button id="special" class="fireKey" aria-label="特殊武器"><canvas width="16" height="14"></canvas><b></b><span id="ammo"></span></button>
+  </div>
+  <div id="toast" hidden></div>
+  <div id="bearing" hidden><div></div></div>
+  <aside class="radar" aria-label="导航与车况">
+    <canvas id="minimap" width="112" height="112" role="img" aria-label="街区地图，粉车和紫车是对手，金色人像表示载客，红蓝灯表示追击的警车"></canvas>
+    <canvas id="vitals" width="65" height="24" role="img" aria-label="车况和通缉星级"></canvas>
+  </aside>
+  <div class="controls">
+    <canvas id="joystick" width="68" height="68" role="img" aria-label="驾驶摇杆，轻推慢行，推远加速，反向掉头，松手停车"></canvas>
+  </div>
+  <div class="instruments">
+    <div class="hint plate"><i></i><span id="edition"></span><span class="touch">上推摇杆出发</span><span class="keys">按住 <kbd>W</kbd> 或 <kbd>↑</kbd> 出发</span><i></i></div>
+    <div id="turbo" hidden></div>
+    <div class="speed"><div><canvas id="speed"></canvas><b>KM/H</b></div><div id="rev"></div></div>
+  </div>
+  <section id="modal" hidden>
+    <div class="panel plate">
+      <div class="stripe"></div>
+      <div class="level">LEVEL 01　阳光海岸</div>
+      <h1 id="title"></h1>
+      <div id="modes" aria-label="切换模式并重新开局">
+        <button data-play="armed">双键</button>
+        <button data-play="classic">标准</button>
+        <button data-play="arcade">街机挑战</button>
+        <button data-play="free">自由巡游</button>
+      </div>
+      <div id="garage" hidden></div>
+      <div id="results" hidden>
+        <div class="total">接客得分<canvas id="points" role="img"></canvas>分</div>
+        <div id="report" hidden></div>
+        <div id="salvage" hidden></div>
+        <div id="receipts"></div>
+        <div id="bonus" hidden></div>
+        <div class="record"><span id="best"></span><span><canvas data-art="coin"></canvas> <b id="wallet"></b></span></div>
+      </div>
+      <div id="detail"></div>
+      <div id="guide">
+        <p id="rules">90 秒送 3 单，越快送达，赚的分越多。</p>
+        <p id="findHelp">看地图找客，进圈自动接送。丢客可抢回。</p>
+        <p class="touch">轻推慢行，推远加速，反向掉头，松手停。</p>
+        <p class="keys">按住 WASD 或方向键行驶，松开即刹车。R 回到路面，Esc 暂停。</p>
+        <p><canvas id="pink-key" aria-hidden="true"></canvas><canvas id="violet-key" aria-hidden="true"></canvas>撞停对手赚 80，金色小人表示载客。</p>
+        <p><canvas id="siren-key" aria-hidden="true"></canvas>撞毁警车会有增援，去<canvas id="paint-key" aria-hidden="true"></canvas>喷漆消星。</p>
+        <p><canvas id="tower-key" aria-hidden="true"></canvas>五星时，引追击的飞机撞上高楼。</p>
+      </div>
+      <button class="key primary" id="resume">继续驾驶</button>
+      <div class="pair">
+        <button class="key" id="rescue">回到路面</button>
+        <button class="key" id="restart">重新开始</button>
+      </div>
+      <button class="key swap" id="switch">换到雪灯小镇</button>
+    </div>
+  </section>
+  <div id="loading"><b>燃尽的出租车</b><div class="stripe"></div><span>正在装载街区…</span></div>
+</main>
+</body>
+</html>
